@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SwiftWrench | NFS Underground — Mobile Mechanic with Nitro</title>
+  <!-- Google Fonts: Racing-inspired + clean sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Inter:opsz,wght@14..32,300;14..32,500;14..32,700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', 'Orbitron', sans-serif;
+      background: #050505;
+      color: #eaeef2;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* neon glow & speed lines background */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: repeating-linear-gradient(90deg, rgba(0, 255, 255, 0.02) 0px, rgba(0, 255, 255, 0.02) 2px, transparent 2px, transparent 8px),
+                        repeating-linear-gradient(0deg, rgba(255, 0, 100, 0.02) 0px, rgba(255, 0, 100, 0.02) 1px, transparent 1px, transparent 12px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ========== NEON HEADER / NAV ========= */
+    .nav-wrapper {
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid #0ff;
+      box-shadow: 0 0 12px rgba(0, 255, 255, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 14px 0;
+      gap: 20px;
+    }
+
+    .logo {
+      font-family: 'Orbitron', monospace;
+      font-weight: 900;
+      font-size: 1.9rem;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #f0f, #0ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 6px rgba(0,255,255,0.5);
+    }
+
+    .logo span {
+      color: #ff4d4d;
+      background: none;
+      -webkit-background-clip: unset;
+      text-shadow: 0 0 4px #f00;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      color: #ccc;
+      transition: 0.2s;
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: #0ff;
+      text-shadow: 0 0 5px #0ff;
+    }
+
+    .btn-outline-call {
+      background: transparent;
+      border: 1.5px solid #ff44cc;
+      padding: 6px 20px;
+      border-radius: 40px;
+      font-weight: 700;
+      color: #ff44cc;
+      transition: 0.25s;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      box-shadow: 0 0 6px rgba(255,68,204,0.4);
+    }
+
+    .btn-outline-call:hover {
+      background: #ff44cc;
+      color: black;
+      box-shadow: 0 0 18px #ff44cc;
+      border-color: #ff44cc;
+    }
+
+    /* ===== HERO SECTION : NFS energy ===== */
+    .hero {
+      padding: 70px 0 80px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(0,0,0,0.6);
+      border-left: 4px solid #0ff;
+      border-right: 4px solid #f0f;
+      padding: 6px 20px;
+      font-family: 'Orbitron', monospace;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      color: #0ff;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-content h1 {
+      font-family: 'Orbitron', monospace;
+      font-size: 4.8rem;
+      font-weight: 900;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      background: linear-gradient(125deg, #fff, #0ff, #f66);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 15px rgba(0,255,255,0.4);
+      margin-bottom: 20px;
+    }
+
+    .hero-desc {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #bbb;
+      max-width: 580px;
+      margin: 16px auto 32px;
+      text-shadow: 0 0 2px black;
+    }
+
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      margin-bottom: 50px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(95deg, #ff2a6d, #ff5e3a);
+      border: none;
+      padding: 14px 34px;
+      border-radius: 60px;
+      font-weight: 800;
+      font-size: 1rem;
+      font-family: 'Orbitron', monospace;
+      letter-spacing: 1px;
+      color: #000;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 0 14px #ff2a6d;
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 28px #ff2a6d;
+      background: linear-gradient(95deg, #ff3e7c, #ff724a);
+    }
+
+    .btn-secondary {
+      background: rgba(0,0,0,0.7);
+      border: 1px solid #0ff;
+      color: #0ff;
+      padding: 12px 28px;
+      border-radius: 60px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.2s;
+      backdrop-filter: blur(6px);
+    }
+
+    .btn-secondary:hover {
+      background: #0ff;
+      color: black;
+      box-shadow: 0 0 18px #0ff;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(0,0,0,0.5);
+      padding: 8px 20px;
+      border-radius: 60px;
+      backdrop-filter: blur(4px);
+      border: 0.5px solid rgba(0,255,255,0.3);
+    }
+
+    .stat i {
+      font-size: 1.5rem;
+      color: #ff3860;
+    }
+
+    /* speed graphic */
+    .hero-visual {
+      margin-top: 55px;
+      background: radial-gradient(circle at 30% 10%, rgba(0,0,0,0.8), #0a0a0c);
+      border-radius: 40px;
+      padding: 30px 15px;
+      border: 1px solid #0ff;
+      box-shadow: 0 0 30px rgba(0,255,255,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-visual i {
+      font-size: 5rem;
+      margin: 0 12px;
+      filter: drop-shadow(0 0 8px cyan);
+      color: #f0f;
+    }
+
+    .hero-visual::after {
+      content: "⚡ NOS READY ⚡";
+      position: absolute;
+      bottom: 12px;
+      right: 20px;
+      font-size: 0.7rem;
+      font-family: monospace;
+      color: #ff66aa;
+      opacity: 0.7;
+    }
+
+    /* Services cards — carbon fiber vibe */
+    .services {
+      padding: 80px 0;
+      background: #030303;
+      border-top: 1px solid rgba(0,255,255,0.2);
+      border-bottom: 1px solid rgba(255,0,102,0.2);
+    }
+
+    .section-title {
+      text-align: center;
+      font-family: 'Orbitron', monospace;
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, #fff, #0ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: #a0a0aa;
+      max-width: 660px;
+      margin: 16px auto 50px auto;
+    }
+
+    .service-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      justify-content: center;
+    }
+
+    .card {
+      background: rgba(10, 10, 15, 0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 28px;
+      padding: 32px 20px;
+      flex: 1 1 240px;
+      border: 1px solid rgba(0, 255, 255, 0.3);
+      transition: 0.25s;
+      text-align: center;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: #ff44cc;
+      box-shadow: 0 0 20px rgba(255,68,204,0.4);
+    }
+
+    .card i {
+      font-size: 2.8rem;
+      background: linear-gradient(145deg, #0ff, #f66);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+
+    /* steps - neon racing */
+    .how-it-works {
+      padding: 70px 0;
+      background: #000000;
+    }
+
+    .steps {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .step {
+      text-align: center;
+      flex: 1 1 180px;
+    }
+
+    .step-icon {
+      background: #111;
+      width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 40px;
+      margin: 0 auto 20px auto;
+      font-size: 2rem;
+      border: 1px solid #0ff;
+      box-shadow: 0 0 12px #0ff;
+      color: #0ff;
+    }
+
+    /* Quote form — underground street style */
+    .quote-section {
+      background: radial-gradient(circle at 20% 40%, #0a0a0e, #010101);
+      padding: 80px 0;
+      border-top: 2px solid #f0f;
+      border-bottom: 2px solid #0ff;
+      box-shadow: inset 0 0 50px rgba(0,0,0,0.8);
+    }
+
+    .quote-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .quote-info h2 {
+      font-family: 'Orbitron', monospace;
+      font-size: 2rem;
+      letter-spacing: 2px;
+      background: linear-gradient(125deg, #fff, #ff66cc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .contact-details {
+      margin-top: 32px;
+    }
+
+    .contact-details div {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 18px;
+      background: rgba(0,255,255,0.05);
+      padding: 8px 18px;
+      border-radius: 40px;
+      border-left: 3px solid #0ff;
+    }
+
+    .contact-details i {
+      width: 30px;
+      color: #ff44cc;
+    }
+
+    .quote-form {
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(12px);
+      padding: 36px 32px;
+      border-radius: 38px;
+      border: 1px solid #ff44cc;
+      box-shadow: 0 0 25px rgba(255,68,204,0.2);
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 60px;
+      border: 1px solid #333;
+      background: #0b0b0f;
+      color: #fff;
+      font-family: inherit;
+    }
+
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: #0ff;
+      outline: none;
+      box-shadow: 0 0 10px cyan;
+    }
+
+    .quote-form button {
+      background: linear-gradient(95deg, #ff2a6d, #ff5e3a);
+      border: none;
+      width: 100%;
+      padding: 14px;
+      border-radius: 60px;
+      font-weight: 800;
+      font-family: 'Orbitron', monospace;
+      color: black;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .quote-form button:hover {
+      box-shadow: 0 0 18px #ff2a6d;
+    }
+
+    footer {
+      background: #020202;
+      padding: 40px 0;
+      border-top: 1px solid #0ff;
+      text-align: center;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .social i {
+      font-size: 1.5rem;
+      margin: 0 12px;
+      color: #aaa;
+      transition: 0.2s;
+    }
+
+    .social i:hover {
+      color: #0ff;
+      text-shadow: 0 0 6px cyan;
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0a0a0f;
+      border: 1px solid #0ff;
+      color: #0ff;
+      padding: 12px 28px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-family: monospace;
+      backdrop-filter: blur(20px);
+      z-index: 1000;
+      opacity: 0;
+      transition: 0.2s;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 700px) {
+      .hero-content h1 { font-size: 2.6rem; }
+      .toast-msg { white-space: normal; width: 80%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="nav-wrapper">
+  <div class="container">
+    <div class="navbar">
+      <div class="logo">Swift<span>Wrench</span> <i class="fas fa-bolt" style="font-size:1.2rem; color:#0ff;"></i></div>
+      <ul class="nav-links">
+        <li><a href="#services">GARAGE</a></li>
+        <li><a href="#how-it-works">RACE LOGIC</a></li>
+        <li><a href="#quote">NOS REQUEST</a></li>
+      </ul>
+      <a href="tel:+18007644321" class="btn-outline-call"><i class="fas fa-phone-alt"></i> PIT CREW</a>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="container">
+    <div class="hero">
+      <div class="hero-badge"><i class="fas fa-crown"></i> UNDERGROUND LEGEND • 24/7 MOBILE PIT</div>
+      <div class="hero-content">
+        <h1>NEED FOR <br> SPEED <span style="background:linear-gradient(125deg,#ff4d4d,#ff80b3); -webkit-background-clip:text;">REPAIR</span></h1>
+        <div class="hero-desc">Nitrous-grade diagnostics, on‑site tuning, and emergency fix — we roll like a street crew. No tow truck, just raw torque.</div>
+        <div class="cta-group">
+          <a href="#quote" class="btn-primary"><i class="fas fa-gas-pump"></i> BOOK PIT STOP</a>
+          <a href="#services" class="btn-secondary">UNLEASH THE KIT →</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><i class="fas fa-tachometer-alt"></i><p>0-60 min response</p></div>
+          <div class="stat"><i class="fas fa-users"></i><p>15k+ races repaired</p></div>
+          <div class="stat"><i class="fas fa-fire"></i><p>4.9★ street rating</p></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <i class="fas fa-car"></i> <i class="fas fa-cogs"></i> <i class="fas fa-bolt"></i> <i class="fas fa-tachometer-alt"></i>
+        <p style="margin-top: 14px; font-family: monospace; color:#0ff;">🔧 "Respect the wrench, own the street" 🔥</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="services" class="services">
+    <div class="container">
+      <h2 class="section-title">🔥 GARAGE UPGRADES 🔥</h2>
+      <div class="section-sub">From engine swaps to ECU remaps — we bring the underground workshop to your driveway.</div>
+      <div class="service-cards">
+        <div class="card"><i class="fas fa-microchip"></i><h3>ECU Tuning</h3><p>Performance flash, diagnostics & NOS optimization.</p></div>
+        <div class="card"><i class="fas fa-oil-can"></i><h3>Pro Maintenance</h3><p>Synthetic oil, filter & full fluid performance check.</p></div>
+        <div class="card"><i class="fas fa-exclamation-triangle"></i><h3>Brake & Drift</h3><p>High-performance pads, rotors & caliper upgrade.</p></div>
+        <div class="card"><i class="fas fa-charging-station"></i><h3>Turbo / NOS</h3><p>Nitrous system checks, turbo spool inspection.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="how-it-works">
+    <div class="container">
+      <h2 class="section-title">🏁 RACE LOGIC : STREET TO PIT 🏁</h2>
+      <div class="section-sub">No crew chief needed. It's as fast as a quarter mile.</div>
+      <div class="steps">
+        <div class="step"><div class="step-icon"><i class="fas fa-mobile-alt"></i></div><h3>DROP THE PIN</h3><p>Send location & issue via form or call.</p></div>
+        <div class="step"><div class="step-icon"><i class="fas fa-truck-fast"></i></div><h3>MOBILE PIT</h3><p>Fully equipped van rolls to you — within the hour.</p></div>
+        <div class="step"><div class="step-icon"><i class="fas fa-wrench"></i></div><h3>DIAGNOSTIC</h3><p>Live scan + upfront “nos price” estimate.</p></div>
+        <div class="step"><div class="step-icon"><i class="fas fa-flag-checkered"></i></div><h3>BACK ON ASPHALT</h3><p>Repaired & road-ready same day.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quote" class="quote-section">
+    <div class="container">
+      <div class="quote-flex">
+        <div class="quote-info">
+          <h2><i class="fas fa-tachometer-alt"></i> REQUEST URGENT PIT <br> 📟 NOS QUOTE</h2>
+          <p>24/7 support for imports, domestics, exotics. We speak boost and torque.</p>
+          <div class="contact-details">
+            <div><i class="fas fa-phone-alt"></i> <span>+1 (800) 764‑NITRO</span></div>
+            <div><i class="fas fa-envelope"></i> <span>pitcrew@swiftwrench.com</span></div>
+            <div><i class="fas fa-map-pin"></i> <span>Anywhere: street, track or parking lot</span></div>
+          </div>
+        </div>
+        <div class="quote-form">
+          <h3 style="font-family: 'Orbitron'; margin-bottom: 20px;"><i class="fas fa-bolt"></i> OPEN GARAGE REQUEST</h3>
+          <form id="contactForm">
+            <div class="form-group"><input type="text" id="name" placeholder="Driver name / Crew alias" required></div>
+            <div class="form-group"><input type="tel" id="phone" placeholder="Phone • nitro hotline" required></div>
+            <div class="form-group"><input type="email" id="email" placeholder="Email (for receipt)"></div>
+            <div class="form-group"><textarea rows="2" id="message" placeholder="Vehicle: e.g., '98 Supra – misfire under boost'"></textarea></div>
+            <button type="submit"><i class="fas fa-paper-plane"></i> SEND PIT SIGNAL</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div class="logo" style="font-size:1.4rem;">SwiftWrench <span>⚡</span></div>
+      <div class="social">
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-twitter"></i>
+        <i class="fab fa-youtube"></i>
+      </div>
+    </div>
+    <p style="margin-top: 28px; font-size: 0.75rem; letter-spacing: 1px;">© 2025 — Underground mobile division. “Respect all builds, fear no breakdown.”</p>
+  </div>
+</footer>
+
+<div id="toastMsg" class="toast-msg">🏁 PIT REQUEST SENT! Mechanic will arrive before the next light turns green 🏁</div>
+
+<script>
+  (function() {
+    const form = document.getElementById('contactForm');
+    const toast = document.getElementById('toastMsg');
+    let timeout;
+
+    function showMessage(msg) {
+      toast.textContent = msg || "🏁 PIT REQUEST SENT! Mechanic will arrive before the next light turns green 🏁";
+      toast.style.opacity = '1';
+      if(timeout) clearTimeout(timeout);
+      timeout = setTimeout(() => { toast.style.opacity = '0'; }, 3500);
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      if(!name || !phone) {
+        showMessage("⚠️ Enter driver alias & phone number – the pit crew needs to reach you!");
+        return;
+      }
+      showMessage("🔥 NOS confirmation! A street mechanic is heading your way. Expect a call in 15 minutes.");
+      form.reset();
+    });
+
+    // Smooth anchor for nav & buttons
+    document.querySelectorAll('.nav-links a, a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const hash = this.getAttribute('href');
+        if(hash && hash.startsWith('#') && hash.length > 1) {
+          e.preventDefault();
+          const target = document.querySelector(hash);
+          if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
